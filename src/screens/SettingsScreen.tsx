@@ -249,7 +249,9 @@ export function SettingsScreen() {
                     styles.darkVariantCard,
                     {
                       backgroundColor: active
-                        ? colors.sagePillBg
+                        ? dv.id === 'titanium'
+                          ? colors.amberPillBg
+                          : colors.sagePillBg
                         : colors.inputBg,
                       borderColor: active ? colors.primary : colors.divider,
                     },
@@ -315,6 +317,9 @@ export function SettingsScreen() {
               onValueChange={(v) => updateSettings({ notificationsEnabled: v })}
               trackColor={{ false: colors.checkTodoBorder, true: colors.primary }}
               thumbColor="#FFFFFF"
+              {...(Platform.OS === 'web'
+                ? ({ activeThumbColor: '#FFFFFF' } as Record<string, string>)
+                : {})}
             />
           }
         />
@@ -331,6 +336,9 @@ export function SettingsScreen() {
               onValueChange={(v) => updateSettings({ biometricLock: v })}
               trackColor={{ false: colors.checkTodoBorder, true: colors.primary }}
               thumbColor="#FFFFFF"
+              {...(Platform.OS === 'web'
+                ? ({ activeThumbColor: '#FFFFFF' } as Record<string, string>)
+                : {})}
             />
           }
         />
